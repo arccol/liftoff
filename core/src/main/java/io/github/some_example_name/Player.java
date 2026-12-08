@@ -13,21 +13,21 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Player {
-    Vector2 vel;
-    Vector2 accel;
-    Vector2 position;
-    Vector2 prevpos;
-    int rad;
-    Trajectory traj;
-    boolean launched;
-    boolean launchAvailable;
-    float distanceToPlanet;
-    Texture playerTexture;
-    TextureRegion player;
-    Vector2 movementVector;
-    List<Vector2> trail;
-    boolean win;
-    boolean pause;
+    private Vector2 vel;
+    private Vector2 accel;
+    private Vector2 position;
+    private Vector2 prevpos;
+    private int rad;
+    private Trajectory traj;
+    private boolean launched;
+    private boolean launchAvailable;
+    private float distanceToPlanet;
+    private Texture playerTexture;
+    private TextureRegion player;
+    private Vector2 movementVector;
+    private List<Vector2> trail;
+    private boolean win;
+    private boolean pause;
 
     public Player(int x, int y, int rad, Texture playerTexture){
         position = new Vector2();
@@ -48,6 +48,8 @@ public class Player {
         pause = false;
         trail = new ArrayList<>();
     }
+
+    public int getRad(){return rad;}
 
     public double getAngle(Vector2 vector){
         double rads = Math.atan2(vector.y, vector.x);
@@ -118,19 +120,19 @@ public class Player {
 
     public boolean checkColPlanet(RealPlanet target){
         Vector2 targetPos;
-        targetPos = target.position;
+        targetPos = target.getPosition();
         float difference;
         difference = position.dst(targetPos);
-        return !(difference > rad + target.rad);
+        return !(difference > rad + target.getRad());
     }
 
     public void moveCol(RealPlanet target) {
 
-        Vector2 delta = new Vector2(position).sub(target.position);
+        Vector2 delta = new Vector2(position).sub(target.getPosition());
         float dist = delta.len();
         if(dist == 0) return;
 
-        float overlap = (rad + target.rad) - dist;
+        float overlap = (rad + target.getRad()) - dist;
 
         if(overlap > 0) {
             delta.nor();

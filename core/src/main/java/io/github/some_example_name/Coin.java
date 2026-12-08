@@ -2,8 +2,8 @@ package io.github.some_example_name;
 import com.badlogic.gdx.math.Vector2;
 
 public class Coin {
-    Vector2 pos;
-    int rad;
+    private Vector2 pos;
+    private int rad;
 
     public Coin(int x, int y, int rad){
         pos = new Vector2(x,y);

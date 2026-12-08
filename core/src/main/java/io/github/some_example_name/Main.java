@@ -371,7 +371,7 @@ public class Main extends ApplicationAdapter {
         }
 
         potPlanets.removeIf(p -> {
-            boolean lost = p.position.dst(potCentre) > potRadius + p.rad + lossMargin;
+            boolean lost = p.getPosition().dst(potCentre) > potRadius + p.getRad() + lossMargin;
             if(lost && p == selectedInvenPlanet){
                 selectedInvenPlanet = null;
             }
@@ -523,7 +523,7 @@ public class Main extends ApplicationAdapter {
                 } else if(isOverPot(mousePos)){
                     inventoryDrag = true;
                 } else if(selectedInvenPlanet != null){
-                    RealPlanet placed = new RealPlanet((int) mousePos.x, (int) mousePos.y, selectedInvenPlanet.rad, selectedInvenPlanet.dens, coinList, planetTexture, false, goalFlagTexture);
+                    RealPlanet placed = new RealPlanet((int) mousePos.x, (int) mousePos.y, selectedInvenPlanet.getRad(), selectedInvenPlanet.getDens(), coinList, planetTexture, false, goalFlagTexture);
                     placed.generateCoins();
                     planets.add(placed);
 
@@ -919,7 +919,7 @@ public class Main extends ApplicationAdapter {
                 RealPlanet p = planets.get(i);
                 if(p != null && p.getPosition().dst(mousePos) <= p.getSize() + 6){
                     planets.remove(i);
-                    coinList.removeIf(c -> c.getPos().dst(p.getPosition()) <= p.getSize() + p.offset + 3);
+                    coinList.removeIf(c -> c.getPos().dst(p.getPosition()) <= p.getSize() + p.getOffset() + 3);
                     removed = true;
                     break;
                 }

@@ -9,14 +9,14 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector2;
 
 public class InvenPlanet {
-    float x;
-    float y;
-    int rad;
-    int dens;
-    Vector2 position = new Vector2();
-    Vector2 vel = new Vector2();
-    Vector2 grav = new Vector2();
-    Texture planetTexture;
+    private float x;
+    private float y;
+    private int rad;
+    private int dens;
+    private Vector2 position = new Vector2();
+    private Vector2 vel = new Vector2();
+    private Vector2 grav = new Vector2();
+    private Texture planetTexture;
 
     public InvenPlanet(int x, int y, int r, int dens, Texture planetTexture){
         this.x = x;
@@ -28,6 +28,10 @@ public class InvenPlanet {
         vel.set(0,0);
         grav.set(0,-0.1f);
     }
+
+    public int getRad(){return rad;}
+
+    public Vector2 getPosition(){return position;}
 
     public int getDens(){
         return dens;
