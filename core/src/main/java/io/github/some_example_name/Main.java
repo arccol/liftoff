@@ -322,7 +322,7 @@ public class Main extends ApplicationAdapter {
     private void createGameScreen() {
         bufferFrames = 0;
         selectedInvenPlanet = null;
-
+        potPlanets.clear();
         TextButton back = new TextButton("Back", skin);
         back.setPosition(0, Gdx.graphics.getHeight() - 60);
         back.setSize(100, 60);
