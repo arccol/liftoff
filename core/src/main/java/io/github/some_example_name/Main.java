@@ -950,8 +950,9 @@ public class Main extends ApplicationAdapter {
                 }
             }
             if(valid) {
-                planets.add(new RealPlanet(rx, ry, rr, rd, coinList, planetTexture, false, goalFlagTexture));
-                planets.get(i).generateCoins();
+                RealPlanet tempPlanet = new RealPlanet(rx, ry, rr, rd, coinList, planetTexture, false, goalFlagTexture);
+                planets.add(tempPlanet);
+                tempPlanet.generateCoins();
             }
         }
         int rx = rand.nextInt(100,1820);
