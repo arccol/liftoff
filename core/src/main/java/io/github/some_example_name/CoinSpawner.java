@@ -7,8 +7,8 @@ import com.badlogic.gdx.math.Vector2;
 import java.util.List;
 
 public class CoinSpawner {
-    List<Coin> coinList;
-    int totalcoins;
+    private List<Coin> coinList;
+    private int totalcoins;
 
     public CoinSpawner(List<Coin> coinList){
         this.coinList = coinList;

@@ -7,15 +7,15 @@ import com.badlogic.gdx.math.Vector2;
 import java.util.List;
 
 public class Trajectory {
-    Vector2 pos;
-    Vector2 vel;
-    List<RealPlanet> planets;
-    ShapeRenderer sr;
-    Vector2[] markers;
-    Vector2 mouseForce;
-    int leng;
-    int rad;
-    Vector2 wind;
+    private Vector2 pos;
+    private Vector2 vel;
+    private List<RealPlanet> planets;
+    private ShapeRenderer sr;
+    private Vector2[] markers;
+    private Vector2 mouseForce;
+    private int leng;
+    private int rad;
+    private Vector2 wind;
 
     public Trajectory(Vector2 vel, Vector2 pos, List<RealPlanet> planets, ShapeRenderer sr, Vector2 mouseForce, int rad, Vector2 wind) {
         this.vel = vel.cpy();
@@ -75,10 +75,10 @@ public class Trajectory {
 
     public boolean checkColPlanet(RealPlanet target){
         Vector2 targetPos;
-        targetPos = target.position;
+        targetPos = target.getPosition();
         float difference;
         difference = pos.dst(targetPos);
-        if(difference>rad+target.rad){
+        if(difference>rad+target.getRad()){
             return false;
         }else{
             return true;
@@ -87,11 +87,11 @@ public class Trajectory {
 
     public void moveCol(RealPlanet target) {
 
-        Vector2 delta = new Vector2(pos).sub(target.position);
+        Vector2 delta = new Vector2(pos).sub(target.getPosition());
         float dist = delta.len();
         if(dist == 0) return;
 
-        float overlap = (rad + target.rad) - dist;
+        float overlap = (rad + target.getRad()) - dist;
 
         if(overlap > 0) {
             delta.nor();

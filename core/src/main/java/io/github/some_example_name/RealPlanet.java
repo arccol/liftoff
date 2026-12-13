@@ -10,19 +10,19 @@ import java.util.List;
 import java.util.Random;
 
 public class RealPlanet {
-    Vector2 position;
-    int rad;
-    int dens;
-    Vector2 tempvec;
-    CoinSpawner coinSpawner;
-    boolean overlap;
-    Vector2 randomVec;
-    Random rand;
-    int offset = 30;
-    List<Coin> coinList;
-    Texture planetTexture;
-    boolean finish;
-    Texture goalFlagTexture;
+    private Vector2 position;
+    private int rad;
+    private int dens;
+    private Vector2 tempvec;
+    private CoinSpawner coinSpawner;
+    private boolean overlap;
+    private Vector2 randomVec;
+    private Random rand;
+    private int offset = 30;
+    private List<Coin> coinList;
+    private Texture planetTexture;
+    private boolean finish;
+    private Texture goalFlagTexture;
 
     public RealPlanet(int x, int y, int rad, int dens, List<Coin> coinList, Texture planetTexture, boolean finish, Texture goalFlagTexture){
         position = new Vector2(x,y);
@@ -38,6 +38,10 @@ public class RealPlanet {
         this.finish = finish;
         this.goalFlagTexture = goalFlagTexture;
     }
+
+    public int getRad(){return rad;}
+
+    public int getOffset(){return offset;}
 
     public void draw(SpriteBatch batch){
         batch.begin();

@@ -10,17 +10,16 @@ import java.util.Random;
 
 public class Debris {
     public static float gravityScale = 0.2f;
-
-    Vector2 position;
-    Vector2 prevpos;
-    Vector2 vel;
-    int size;
-    boolean hit;
-    TextureRegion debris;
-    Random rand;
-    int rot;
-    int type;
-    boolean hidden;
+    private Vector2 position;
+    private Vector2 prevpos;
+    private Vector2 vel;
+    private int size;
+    private boolean hit;
+    private TextureRegion debris;
+    private Random rand;
+    private int rot;
+    private int type;
+    private boolean hidden;
 
     public Debris(int x, int y, int size, Texture debrisTexture1, Texture debrisTexture2, Texture debrisTexture3){
         position = new Vector2(x, y);
@@ -96,11 +95,11 @@ public class Debris {
             return false;
         }
         float difference = position.dst(player.getPosition());
-        return !(difference > boundingRadius() + player.rad);
+        return !(difference > boundingRadius() + player.getRad());
     }
 
     public void resolveColPlayer(Player player){
-        Vector2 delta = new Vector2(position).sub(player.position);
+        Vector2 delta = new Vector2(position).sub(player.getPosition());
         float dist = delta.len();
         if(dist == 0){
             delta.set(1, 0);
@@ -109,28 +108,28 @@ public class Debris {
             delta.scl(1f / dist);
         }
 
-        float overlap = (boundingRadius() + player.rad) - dist;
+        float overlap = (boundingRadius() + player.getRad()) - dist;
         if(overlap <= 0) return;
 
 
         position.add(new Vector2(delta).scl(overlap * 0.95f));
-        player.position.sub(new Vector2(delta).scl(overlap * 0.05f));
+        player.getPosition().sub(new Vector2(delta).scl(overlap * 0.05f));
 
-        Vector2 relativeVel = new Vector2(player.vel).sub(vel);
+        Vector2 relativeVel = new Vector2(player.getVel()).sub(vel);
         float velAlongNormal = relativeVel.dot(delta);
 
         if(velAlongNormal > 0){
             float kick = velAlongNormal * 2.5f;
             vel.add(new Vector2(delta).scl(kick));
-            player.vel.sub(new Vector2(delta).scl(velAlongNormal * 0.05f));
+            player.getVel().sub(new Vector2(delta).scl(velAlongNormal * 0.05f));
         }
 
         hit = true;
     }
 
     public boolean checkColPlanet(RealPlanet target){
-        float difference = position.dst(target.position);
-        return !(difference > boundingRadius() + target.rad);
+        float difference = position.dst(target.getPosition());
+        return !(difference > boundingRadius() + target.getRad());
     }
 
     public void delete(){
