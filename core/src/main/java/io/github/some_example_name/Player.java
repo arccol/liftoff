@@ -171,7 +171,7 @@ public class Player {
     }
 
     public boolean getLaunchAvailable() {
-        return (prevpos.cpy().sub(position).len()<1f&&distanceToPlanet<50);
+        return (prevpos.cpy().sub(position).len()<1f&&distanceToPlanet<20);
     }
 
     public void setLaunchAvailable(boolean b) {

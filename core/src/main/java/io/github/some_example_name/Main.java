@@ -578,7 +578,7 @@ public class Main extends ApplicationAdapter {
                     planet.draw(batch);
 
                     if(player.getPosition().cpy().sub(planet.getPosition().cpy()).len()<player.getDisToPlanet()){
-                        player.setDisToPlanet(player.getPosition().cpy().sub(planet.getPosition().cpy()).len());
+                        player.setDisToPlanet(player.getPosition().cpy().sub(planet.getPosition().cpy()).len()-planet.getRad());
                     }
 
                     if(player.checkColPlanet(planet)) {
